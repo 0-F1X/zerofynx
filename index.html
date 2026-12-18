@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zerofynx — le navigateur qui referme les pubs et les pop-ups</title>
+  <meta name="claude:search" content="Site de présentation d'un navigateur et d'une extension qui bloquent les publicités, les pop-ups et les sites dangereux. On y voit une démonstration animée de pop-ups qui se ferment, un tableau avant/après, des captures et des boutons de téléchargement. Page sombre indigo et violet, style landing page de logiciel, avec une FAQ.">
+  <meta name="description" content="Zerofynx bloque les publicités, les pop-ups, les traqueurs, les redirections publicitaires et les sites dangereux. Gratuit, pour Windows et en extension pour Chrome, Edge, Brave et Firefox.">
+  <meta property="og:title" content="Zerofynx — le navigateur qui referme les pubs et les pop-ups">
+  <meta property="og:description" content="Gratuit, pour Windows 10 et 11, et en extension pour Chrome, Edge, Brave et Firefox.">
+  <meta property="og:image" content="images/navigateur-accueil.webp">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="aller-contenu" href="#contenu">Aller au contenu</a>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-popup" viewBox="0 0 24 24"><rect x="2" y="3" width="15" height="12" rx="2"/><path d="M2 7h15"/><rect x="9" y="10" width="13" height="11" rx="2" fill="currentColor" fill-opacity=".15"/><path d="M9 14h13"/></symbol>
+    <symbol id="i-redirection" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+    <symbol id="i-banniere" viewBox="0 0 24 24"><path d="M3 11v3a1 1 0 0 0 1 1h2l6 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path d="M19 7a7 7 0 0 1 0 10"/></symbol>
+    <symbol id="i-danger" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-oeil" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-fichier" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 12v3"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-telecharger" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-ecran" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+    <symbol id="i-extension" viewBox="0 0 24 24"><path d="M19.4 13.5a2 2 0 1 0 0-3H18V7a1 1 0 0 0-1-1h-3.5V4.6a2 2 0 1 0-3 0V6H7a1 1 0 0 0-1 1v3.5h1.4a2 2 0 1 1 0 3H6V17a1 1 0 0 0 1 1h3.5v-1.4a2 2 0 1 1 3 0V18H17a1 1 0 0 0 1-1v-3.5z"/></symbol>
+    <symbol id="i-bouclier" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-cadenas" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-utilisateur" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M3 3l18 18"/></symbol>
+    <symbol id="i-cadeau" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9"/><path d="M12 8v13"/><path d="M12 8S10.5 3 7.5 4.5 9 8 12 8zm0 0s1.5-5 4.5-3.5S15 8 12 8z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+    <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-utilisateur-simple" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-lien" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+    <symbol id="i-fleche-haut" viewBox="0 0 24 24"><path d="m6 11 6-6 6 6"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-rejouer" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  </svg>
+
+  <header class="entete">
+    <a class="marque" href="#">
+      <img src="images/logo.svg" alt="" width="34" height="34">
+      <span>Zerofynx</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#ce-qui-change">Ce qui change</a>
+      <a class="nav-telecharger" href="#telecharger"><svg class="ico" aria-hidden="true"><use href="#i-telecharger"/></svg>Télécharger</a>
+      <a href="#questions">Questions</a>
+      <a href="https://github.com/0-F1X/browser-without-ads"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>GitHub</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <!-- ============ Haut de page ============ -->
+    <section class="ouverture-fond">
+     <div class="ouverture">
+      <div class="ouverture-texte">
+        <h1>Les pubs s'ouvrent.<br>Zerofynx les referme.</h1>
+        <p class="chapeau">
+          Un navigateur pour Windows et une extension pour votre navigateur habituel.
+          Ils bloquent les publicités, les pop-ups, les redirections vers des pubs
+          et les sites dangereux, avant même qu'ils s'affichent.
+        </p>
+        <div class="actions">
+          <a class="bouton bouton-plein" href="https://github.com/0-F1X/browser-without-ads/releases/latest"><svg class="ico" aria-hidden="true"><use href="#i-ecran"/></svg>Télécharger pour Windows</a>
+          <a class="bouton bouton-contour" href="#extension"><svg class="ico" aria-hidden="true"><use href="#i-extension"/></svg>Installer l'extension</a>
+        </div>
+        <ul class="precision">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-cadeau"/></svg>Gratuit</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-utilisateur"/></svg>Sans compte</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-cadenas"/></svg>Aucune donnée collectée</li>
+        </ul>
+      </div>
+
+      <figure class="demo" aria-label="Démonstration : des pop-ups s'ouvrent sur une page de film, puis Zerofynx les ferme">
+        <div class="fenetre">
+          <div class="fenetre-barre">
+            <span class="pastilles" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="fenetre-adresse"><svg class="ico" aria-hidden="true"><use href="#i-cadenas"/></svg>streaming-films.example/regarder</span>
+            <span class="fenetre-bouclier"><svg class="ico" aria-hidden="true"><use href="#i-bouclier"/></svg><span id="compteur-demo">0</span></span>
+          </div>
+          <div class="fenetre-page">
+            <div class="faux-lecteur"><span>▶</span></div>
+            <div class="fausses-lignes" aria-hidden="true"><i></i><i></i><i class="courte"></i></div>
+
+            <div class="popup p1" aria-hidden="true"><b>FÉLICITATIONS !</b><span>Vous avez gagné un iPhone</span><em>Réclamer</em></div>
+            <div class="popup p2" aria-hidden="true"><b>Votre PC est infecté</b><span>3 virus détectés</span><em>Nettoyer</em></div>
+            <div class="popup p3" aria-hidden="true"><b>Casino 777</b><span>Bonus 500 %</span><em>Jouer</em></div>
+            <div class="bande-pub" aria-hidden="true">PUBLICITÉ — Rencontres près de chez vous</div>
+
+            <div class="message-demo" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-bouclier"/></svg>4 publicités bloquées</div>
+          </div>
+        </div>
+        <button class="rejouer" id="rejouer" type="button"><svg class="ico" aria-hidden="true"><use href="#i-rejouer"/></svg>Revoir la démonstration</button>
+      </figure>
+     </div>
+    </section>
+
+    <!-- ============ Ce qui change ============ -->
+    <section class="bloc" id="ce-qui-change">
+      <h2>Ce qui change quand Zerofynx est là</h2>
+      <p class="intro-bloc">Les situations que tout le monde connaît, et ce que Zerofynx fait à chaque fois.</p>
+
+      <div class="tableau-changements" role="table" aria-label="Situations et réaction de Zerofynx">
+        <div class="ligne entetes" role="row">
+          <span role="columnheader" class="sr">Type</span>
+          <span role="columnheader">Sans protection</span>
+          <span role="columnheader">Avec Zerofynx</span>
+        </div>
+        <div class="ligne" role="row">
+          <span class="pastille-ico" role="cell"><svg class="ico" aria-hidden="true"><use href="#i-popup"/></svg></span>
+          <p role="cell">Vous cliquez sur la vidéo et un onglet de casino s'ouvre derrière.</p>
+          <p role="cell"><strong>Le pop-up est fermé.</strong> Seul un vrai clic sur un lien peut ouvrir un nouvel onglet.</p>
+        </div>
+        <div class="ligne" role="row">
+          <span class="pastille-ico" role="cell"><svg class="ico" aria-hidden="true"><use href="#i-redirection"/></svg></span>
+          <p role="cell">La page du film est remplacée par une page de pub.</p>
+          <p role="cell"><strong>Vous restez sur votre page.</strong> Un message indique « Redirection publicitaire bloquée ».</p>
+        </div>
+        <div class="ligne" role="row">
+          <span class="pastille-ico" role="cell"><svg class="ico" aria-hidden="true"><use href="#i-banniere"/></svg></span>
+          <p role="cell">Des bannières clignotent partout et la page met du temps à charger.</p>
+          <p role="cell"><strong>Les pubs ne sont même pas téléchargées</strong> et leurs emplacements disparaissent. Les pages s'ouvrent plus vite.</p>
+        </div>
+        <div class="ligne" role="row">
+          <span class="pastille-ico" role="cell"><svg class="ico" aria-hidden="true"><use href="#i-danger"/></svg></span>
+          <p role="cell">Un lien reçu par message mène à un faux site de banque.</p>
+          <p role="cell"><strong>Une page rouge vous arrête</strong> avant que vous ne saisissiez quoi que ce soit.</p>
+        </div>
+        <div class="ligne" role="row">
+          <span class="pastille-ico" role="cell"><svg class="ico" aria-hidden="true"><use href="#i-oeil"/></svg></span>
+          <p role="cell">Des traqueurs suivent ce que vous lisez d'un site à l'autre.</p>
+          <p role="cell"><strong>Ils sont bloqués,</strong> et chaque site reçoit une demande de non-pistage.</p>
+        </div>
+        <div class="ligne" role="row">
+          <span class="pastille-ico" role="cell"><svg class="ico" aria-hidden="true"><use href="#i-fichier"/></svg></span>
+          <p role="cell">Un site vous fait télécharger un « lecteur vidéo » en .exe.</p>
+          <p role="cell"><strong>Zerofynx vous prévient</strong> que ce fichier peut contenir un virus avant de l'enregistrer. <span class="seulement">Application Windows</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Captures ============ -->
+    <section class="bloc captures" aria-labelledby="titre-captures">
+      <h2 id="titre-captures">À quoi ça ressemble</h2>
+      <div class="galerie">
+        <figure class="grande">
+          <img src="images/navigateur-accueil.webp" alt="Page d'accueil du navigateur Zerofynx avec une barre de recherche Google et des raccourcis" width="1280" height="820" loading="lazy">
+          <figcaption>L'application Windows, avec sa page d'accueil et le compteur de pubs bloquées en haut à droite.</figcaption>
+        </figure>
+        <figure class="etroite">
+          <img src="images/extension-fenetre.webp" alt="Fenêtre de l'extension Zerofynx indiquant 3 pubs bloquées et le site protégé" width="330" height="399" loading="lazy">
+          <figcaption>L'extension : le nombre de blocages et un bouton pour la mettre en pause sur un site.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/navigateur-redirection.webp" alt="Message « Redirection publicitaire bloquée » affiché à côté du bouclier" width="1280" height="820" loading="lazy">
+          <figcaption>Une redirection vers une pub vient d'être annulée : la page reste affichée.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/navigateur-danger.webp" alt="Page rouge « Site dangereux bloqué »" width="1280" height="820" loading="lazy">
+          <figcaption>L'avertissement affiché devant un site d'arnaque connu.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ Télécharger ============ -->
+    <section class="bloc" id="telecharger">
+      <h2>Choisissez votre version</h2>
+      <div class="versions">
+        <article class="version">
+          <h3><svg class="ico ico-titre" aria-hidden="true"><use href="#i-ecran"/></svg>Application Windows</h3>
+          <p>Un navigateur complet, basé sur le moteur de Chrome, avec toutes les protections intégrées.</p>
+          <ul>
+            <li>Windows 10 et Windows 11 (64 bits)</li>
+            <li>Alerte avant les fichiers .exe dangereux</li>
+            <li>Onglets, téléchargements, plein écran, Ctrl+F</li>
+            <li>Version à installer ou version portable</li>
+          </ul>
+          <a class="bouton bouton-plein" href="https://github.com/0-F1X/browser-without-ads/releases/latest"><svg class="ico" aria-hidden="true"><use href="#i-telecharger"/></svg>Télécharger pour Windows</a>
+          <p class="note">
+            Au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur » :
+            cliquez sur <em>Informations complémentaires</em>, puis <em>Exécuter quand même</em>.
+          </p>
+        </article>
+
+        <article class="version" id="extension">
+          <h3><svg class="ico ico-titre" aria-hidden="true"><use href="#i-extension"/></svg>Extension pour votre navigateur</h3>
+          <p>Gardez Chrome, Edge, Brave ou Firefox : Zerofynx s'ajoute en un clic et protège tous les sites.</p>
+          <ul>
+            <li>Chrome, Edge, Brave, Opera, Firefox</li>
+            <li>Windows, Mac et Linux</li>
+            <li>Pause par site en un clic</li>
+            <li>Léger : quelques Mo</li>
+          </ul>
+          <a class="bouton bouton-plein" href="https://github.com/0-F1X/browser-without-ads/releases/latest"><svg class="ico" aria-hidden="true"><use href="#i-telecharger"/></svg>Télécharger l'extension</a>
+          <details class="etapes">
+            <summary>Installer l'extension dans Chrome, Edge ou Brave</summary>
+            <ol>
+              <li>Téléchargez <code>zerofynx-chrome</code> et décompressez-le.</li>
+              <li>Ouvrez <code>chrome://extensions</code> (ou <code>edge://extensions</code>).</li>
+              <li>Activez le <strong>Mode développeur</strong> en haut à droite.</li>
+              <li>Cliquez sur <strong>Charger l'extension non empaquetée</strong> et choisissez le dossier <code>extension</code>.</li>
+            </ol>
+            <p class="note">L'extension arrive bientôt sur le Chrome Web Store et sur le site des modules Firefox : l'installation se fera alors en un clic.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Questions ============ -->
+    <section class="bloc" id="questions">
+      <h2>Questions fréquentes</h2>
+      <div class="faq">
+        <details>
+          <summary>Zerofynx est-il vraiment gratuit ?</summary>
+          <p>Oui. Pas d'abonnement, pas de compte, pas de version payante cachée. Le code est public sur GitHub.</p>
+        </details>
+        <details>
+          <summary>Zerofynx collecte-t-il mes données ?</summary>
+          <p>Non. Tout le blocage se fait sur votre ordinateur. Zerofynx ne garde aucun historique et n'envoie rien à personne. Il télécharge seulement les listes de pubs et de sites dangereux pour les tenir à jour.</p>
+        </details>
+        <details>
+          <summary>Pourquoi Windows affiche-t-il un avertissement à l'installation ?</summary>
+          <p>Windows SmartScreen prévient pour toute application qui n'a pas encore de signature numérique payante. Cliquez sur <em>Informations complémentaires</em> puis <em>Exécuter quand même</em>. Vous pouvez vérifier le code source sur GitHub.</p>
+        </details>
+        <details>
+          <summary>Un site ne s'affiche pas correctement, que faire ?</summary>
+          <p>Dans l'application, cliquez sur le bouclier pour désactiver le blocage le temps de la visite. Dans l'extension, ouvrez Zerofynx et choisissez <em>Désactiver sur ce site</em>. Vous pouvez aussi signaler le site sur GitHub pour qu'il soit corrigé.</p>
+        </details>
+        <details>
+          <summary>Les pubs YouTube sont-elles bloquées ?</summary>
+          <p>Les bannières et les pubs autour des vidéos, oui. Les pubs intégrées à la vidéo elle-même sont les plus difficiles à bloquer, car YouTube change régulièrement sa méthode : certaines peuvent encore passer.</p>
+        </details>
+        <details>
+          <summary>Existe-t-il une version pour iPhone ou Android ?</summary>
+          <p>Pas encore. Une version iPhone est à l'étude. Sur Android, Firefox accepte l'extension Zerofynx.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="pied-interieur">
+      <div class="pied-marque">
+        <a class="marque" href="#">
+          <img src="images/logo.svg" alt="" width="36" height="36">
+          <span>Zerofynx</span>
+        </a>
+        <p>Le navigateur et l'extension qui referment les pubs, les pop-ups et les sites dangereux. Gratuit et sans collecte de données.</p>
+        <p class="pied-alerte"><svg class="ico" aria-hidden="true"><use href="#i-bouclier"/></svg><span>Téléchargez Zerofynx uniquement depuis ce site ou depuis sa page GitHub officielle.</span></p>
+      </div>
+
+      <nav class="pied-colonne" aria-label="Produit">
+        <h2>Produit</h2>
+        <a href="https://github.com/0-F1X/browser-without-ads/releases/latest"><svg class="ico" aria-hidden="true"><use href="#i-ecran"/></svg>Application Windows</a>
+        <a href="#extension"><svg class="ico" aria-hidden="true"><use href="#i-extension"/></svg>Extension</a>
+        <a href="#ce-qui-change"><svg class="ico" aria-hidden="true"><use href="#i-bouclier"/></svg>Ce qui change</a>
+        <a href="#questions"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>Questions fréquentes</a>
+      </nav>
+
+      <nav class="pied-colonne" aria-label="Ressources">
+        <h2>Ressources</h2>
+        <a href="https://github.com/0-F1X/browser-without-ads"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>Code source</a>
+        <a href="https://github.com/0-F1X/browser-without-ads/releases"><svg class="ico" aria-hidden="true"><use href="#i-telecharger"/></svg>Toutes les versions</a>
+        <a href="https://github.com/0-F1X/browser-without-ads/issues"><svg class="ico" aria-hidden="true"><use href="#i-danger"/></svg>Signaler un problème</a>
+      </nav>
+
+      <nav class="pied-colonne" aria-label="Créateur">
+        <h2>Créateur</h2>
+        <a href="https://fiderana-mg.onrender.com"><svg class="ico" aria-hidden="true"><use href="#i-utilisateur-simple"/></svg>Fiderana</a>
+        <a href="https://github.com/0-F1X"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>GitHub 0-F1X</a>
+        <a href="https://www.linkedin.com/in/fiderana-andriampenomanana-447a3126a"><svg class="ico" aria-hidden="true"><use href="#i-lien"/></svg>LinkedIn</a>
+      </nav>
+    </div>
+
+    <div class="pied-bas">
+      <p>© 2026 Zerofynx. Conçu et développé à Antananarivo, Madagascar.</p>
+      <a class="haut-de-page" href="#"><svg class="ico" aria-hidden="true"><use href="#i-fleche-haut"/></svg>Haut de page</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
